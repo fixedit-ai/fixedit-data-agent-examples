@@ -30,13 +30,16 @@
 
    ![Displayed CPU usage logs](.images/cpu-usage.png)
 
-6. In the camera's `Video->Overlays` tab, add a "Linegraph" overlay widget and set its data source to `#D1`. For details about the `#D1` modifier and how it is selected, see [How It Works](#how-it-works). If "Linegraph" is not available, see [Compatibility](#compatibility). It may require a newer AXIS OS version or a camera SoC that supports widgets.
+6. In the camera's `Video->Overlays` tab, add a "Linegraph" overlay widget and set its data source to `#D1`. For details about the `#D1` modifier and how it is selected, see [How It Works](#how-it-works). If "Linegraph" is not available, see [Compatibility](#compatibility). It may require a newer AXIS OS version or a camera SoC that supports overlay widgets.
 
    ![Linegraph overlay widget](.images/cpu-overlay.png)
 
 7. After one to two sync intervals, open the live view and confirm that the CPU
    usage is displayed in the Linegraph overlay. With the default
    `SYNC_INTERVAL_SECONDS` value, this normally takes up to two minutes.
+   
+   ![Linegraph live view](.images/cpu-overlay-live-view.png)
+
 
 ## Files
 

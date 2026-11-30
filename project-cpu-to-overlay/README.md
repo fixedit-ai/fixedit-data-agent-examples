@@ -37,9 +37,8 @@
 7. After one to two sync intervals, open the live view and confirm that the CPU
    usage is displayed in the Linegraph overlay. With the default
    `SYNC_INTERVAL_SECONDS` value, this normally takes up to two minutes.
-   
-   ![Linegraph live view](.images/cpu-overlay-live-view.png)
 
+   ![Linegraph live view](.images/cpu-overlay-live-view.png)
 
 ## Files
 

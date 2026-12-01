@@ -19,4 +19,3 @@ The solution provides a simple way to monitor CPU usage directly on the camera w
 ## Files
 
 ## Configuration Details
-

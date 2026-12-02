@@ -13,6 +13,7 @@
   - [AXIS OS Compatibility](#axis-os-compatibility)
   - [FixedIT Data Agent Compatibility](#fixedit-data-agent-compatibility)
 - [Quick Setup](#quick-setup)
+- [Creating an Operator Account using VAPIX](#creating-an-operator-account-using-vapix)
 - [Files](#files)
 - [Configuration Details](#configuration-details)
 
@@ -23,4 +24,3 @@
 ## Files
 
 ## Configuration Details
-

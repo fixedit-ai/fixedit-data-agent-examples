@@ -28,7 +28,7 @@ This project shows how to get a value from the device into the video itself. Tel
 6. Go to the camera's Video->Overlays tab and add a new "Linegraph" overlay widget, configure it to use `#D1` as data source.
    To use another modifier, for example `#D2`, go to Configuration->Variables and click the "+" button under "Extra Telegraf variables". Enter `OVERLAY_TEMPLATE_ID` as the "Variable name" and `2` as the "Variable value", then click "Add". Use `#D2` as the data source. The value is the number only, `2`, not `#D2`.
 
-   The overlay widgets also list `#D0`, but it can't be used here. The camera only accepts the numbers 1 to 16, and rejects `0` with the error "Invalid index: 0". `#D0` is probably the widgets' name for the `#D` modifier, which has no number and is not used by this project.
+   The overlay widgets also list `#D0`. It shows the same value as the `#D` modifier, which has no number. This project can't write to `#D0` or `#D`, since `OVERLAY_TEMPLATE_ID` only accepts the numbers 1 to 16. The camera rejects `0` with the error "Invalid index: 0".
 
 ![Linegraph overlay widget](.images/cpu-overlay.png)
 

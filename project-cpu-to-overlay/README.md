@@ -10,7 +10,7 @@
 
 ### AXIS OS Compatibility
 
-- **Minimum AXIS OS version**: AXIS OS 12.0
+- **Minimum AXIS OS version**: AXIS OS 11.11. (No previous versions of AXIS OS 11 have been tested, but OS version 10 has been confirmed not to work.)
 - **Required hardware**: A camera with an ARTPEC System on Chip (SoC) and at least ARTPEC-8. Cameras with Ambarella SoCs do not support overlay widgets.
 - **Required tools**: Uses `curl` to send requests to the VAPIX Dynamic Overlay API with Digest Authentication. Uses standard Unix utilities and POSIX shell (`sh`) to execute the helper script.
 

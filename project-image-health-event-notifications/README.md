@@ -12,22 +12,19 @@ Turning that alarm off by hand is easy to forget to turn back on. The FixedIT Da
 
 <!-- toc -->
 
-- [How It Works](#how-it-works)
-- [Why Choose This Approach?](#why-choose-this-approach)
 - [Compatibility](#compatibility)
   - [AXIS OS Compatibility](#axis-os-compatibility)
   - [FixedIT Data Agent Compatibility](#fixedit-data-agent-compatibility)
+- [How It Works](#how-it-works)
 - [Quick Setup](#quick-setup)
-  - [Troubleshooting](#troubleshooting)
+  - [Simple Example with Logging Only](#simple-example-with-logging-only)
+  - [Example With Push Notifications](#example-with-push-notifications)
 - [Files](#files)
 - [Configuration Details](#configuration-details)
-  - [The Value Counter Processor](#the-value-counter-processor)
+  - [The Value Counter Aggregator](#the-value-counter-aggregator)
   - [The Cumulative Sum Processor](#the-cumulative-sum-processor)
   - [Ignoring the First Stateful Event](#ignoring-the-first-stateful-event)
-- [Local Testing on Host](#local-testing-on-host)
-  - [Prerequisites](#prerequisites)
-  - [Host Testing Limitations](#host-testing-limitations)
-  - [Test Commands](#test-commands)
+  - [Limitations With This Approach](#limitations-with-this-approach)
 
 <!-- tocstop -->
 
@@ -110,9 +107,38 @@ flowchart TD
 
    ![Pipeline-Data](.images/pipeline-data.png)
 
-### Example with Push Notifications
+### Example With Push Notifications
 
-TODO
+This example builds on the simple example above. The same configuration also sends notifications, so here you subscribe to the topic on your phone and adjust the optional variables.
+
+1. **Pick a topic name.**
+
+   ntfy topics work like public channels without passwords, so choose something hard to guess, for example `axis-image-health-7f3k9q2x`. If you already chose a topic in the simple example, you can keep using it.
+
+2. **Subscribe on your phone or computer.**
+
+   Install the ntfy app (or open https://ntfy.sh/app in a browser) and subscribe to your topic.
+
+3. **Set the variables.**
+
+   On the Configuration tab, open Variables → "Extra Telegraf variables" and add:
+
+   | Variable Name             | Required | Default | Description                                                                                                                                      |
+   | ------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | `NTFY_TOPIC_URL`          | Yes      | –       | Full topic URL, e.g. `https://ntfy.sh/axis-image-health-7f3k9q2x`. Already set in the simple example above.                                      |
+   | `NOTIFY_MAX_BEFORE_PAUSE` | No       | 5       | Number of activation notifications per cause before further ones are muted. A single "paused" notification is sent when this number is exceeded. |
+   | `ALARM_QUIET_PERIOD`      | No       | 1h      | How long a cause must stay quiet before its counter resets and notifications resume                                                              |
+   | `STATS_PERIOD`            | No       | 1h      | Interval for the summary notification                                                                                                            |
+
+4. **Upload and enable `image-health-to-ntfy.conf`.**
+
+   If it is not already enabled, upload and enable it as in the simple example.
+
+5. **Trigger a test alarm**, for example by covering the lens, and check that a notification arrives on your phone and that the event shows up in the Logs tab.
+
+**The notifications look like this:**
+
+![ntfy-Notifications](.images/ntfy-notifications.png)
 
 ## Files
 

@@ -102,7 +102,7 @@ flowchart TD
 
    Click Upload Config and upload `image-health-to-ntfy.conf`. Then press the `Enable` button on the `image-health-to-ntfy.conf` file.
 
-      ![Upload-Config](.images/enable-config.png)
+   ![Upload-Config](.images/enable-config.png)
 
 4. **Open the Logs tab**
 

@@ -183,15 +183,15 @@ After creating the user and setting up the permissions, create access keys follo
 
 2. Upload and enable the `timelapse-to-s3.conf` file under `Configuration->Files` by pressing the "Upload Config" button and then "Enable" next to the uploaded file.
 
-    ![Enable project config files](.images/config-page.png)
+   ![Enable project config files](.images/config-page.png)
 
 3. Upload `axis_image_consumer.sh` by pressing the "Upload Helper File" button and mark it as "Make Executable". Leave "Convert to Unix line endings" checked.
 
-    ![Upload Helper File](.images/helper-file.png)
+   ![Upload Helper File](.images/helper-file.png)
 
 4. Under `Configuration->Variables`, turn off the "Clear all values" slider in the "VAPIX credentials" section, Enter the username and password of a VAPIX account with at least Viewer privileges. The account must have permission to access the camera's video stream and retrieve snapshots through the VAPIX API. Then press the `Save` button.
 
-    ![Fill in VAPIX credentials](../.images/fill-in-vapix-credentials.png)
+   ![Fill in VAPIX credentials](../.images/fill-in-vapix-credentials.png)
 
 5. On the Configuration tab, open Variables → "Extra Telegraf variables" and add the following variables:
 
@@ -206,7 +206,6 @@ After creating the user and setting up the permissions, create access keys follo
    - `CAMERA_IP`: Camera IP address for image capture (optional; if not set, `localhost` will be used). If you want to use images from the camera that is running the FixedIT Data Agent, this does not need to be set.
 
      ![Add Extra Telegraf Variables](.images/extra-telegraf-variables.png)
-
    6. Verify that all variables have been added correctly under `Extra Telegraf variables`. Make sure that all **required variables** are present and have the correct values. **Optional variables** can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
 
       ![Verify Extra Telegraf Variables](.images/added-variables-list.png)

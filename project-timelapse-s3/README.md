@@ -202,11 +202,11 @@ After creating the user and setting up the permissions, create access keys follo
    - `CAPTURE_INTERVAL_SEC`: Image capture interval in seconds
 
    **Optional variables:**
-   - `RESOLUTION`: Image resolution (optional; if not set, camera default will be used)
+   - `RESOLUTION`: Image resolution, if not set the default resolution will be used.
    - `CAMERA_IP`: Camera IP address for image capture (optional; if not set, `localhost` will be used). If you want to use images from the camera that is running the FixedIT Data Agent, this does not need to be set.
 
     ![Add Extra Telegraf Variables](.images/extra-telegraf-variables.png)
-6. Verify that all variables have been added correctly under `Extra Telegraf variables`. Make sure that all **required variables** are present and have the correct values. **Optional variables** can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
+6. Verify that all variables have been added correctly under `Extra Telegraf variables`. Make sure that all required variables listed above are present and have the correct values. The optional variables can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
 
     ![Verify Extra Telegraf Variables](.images/added-variables-list.png)
 

@@ -177,36 +177,39 @@ After creating the user and setting up the permissions, create access keys follo
 
 ## Quick Setup
 
-1. **Configure FixedIT Data Agent variables:**
+1. Disable the bundled configuration files under `Configuration->Files`.
 
-   Click the three dots next to the FixedIT Data Agent application in the camera's "Apps" section and select "Settings". Then set the following parameters:
-   - `VAPIX Username`: The username for a viewer in the camera
-   - `VAPIX Password`: The password for a viewer in the camera
+   ![Disable bundled config files](../.images/configuration-page-disable-bundled.png)
 
-   Set the following environment variables in the `Extra env` parameter as a semicolon-separated list:
+2. Upload and enable the `timelapse-to-s3.conf` file under `Configuration->Files` by pressing the "Upload Config" button and then "Enable" next to the uploaded file.
 
-   ```txt
-   AWS_ACCESS_KEY_ID=your_aws_access_key;AWS_SECRET_ACCESS_KEY=your_aws_secret_key;AWS_REGION=your_aws_region;S3_BUCKET=your_timelapse_bucket;CAPTURE_INTERVAL_SEC=300
-   ```
+   ![Enable project config files](.images/config-page.png)
+
+3. Upload `axis_image_consumer.sh` by pressing the "Upload Helper File" button and mark it as "Make Executable". Leave "Convert to Unix line endings" checked.
+
+   ![Upload Helper File](.images/helper-file.png)
+
+4. Under `Configuration->Variables`, turn off the "Clear all values" slider in the "VAPIX credentials" section, Enter the username and password of a VAPIX account with at least Viewer privileges. The account must have permission to access the camera's video stream and retrieve snapshots through the VAPIX API. Then press the `Save` button.
+
+   ![Fill in VAPIX credentials](../.images/fill-in-vapix-credentials.png)
+
+5. Under `Configuration->Variables`, look for the "Extra Telegraf variables" menu and add the following variables:
 
    **Required variables:**
-   - `VAPIX_USERNAME` / `VAPIX_PASSWORD`: These are configured in the Data Agent settings and used to fetch the images using the network API
    - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`: AWS credentials for S3 access
    - `AWS_REGION`: AWS region (depends on your S3 bucket setup)
    - `S3_BUCKET`: Target S3 bucket name
    - `CAPTURE_INTERVAL_SEC`: Image capture interval in seconds
 
    **Optional variables:**
-   - `RESOLUTION`: Image resolution (optional; if not set, camera default will be used)
-   - `CAMERA_IP`: Camera IP address for image capture (optional; if not set, `localhost` will be used). If you want to use images from the camera that is running the FixedIT Data Agent, this does not need to be set.
+   - `RESOLUTION`: Image resolution in `WIDTHxHEIGHT` format for example, `1920x1080`. The resolution must be supported by the camera. See [AXIS VAPIX documentation](https://developer.axis.com/vapix/network-video/video-streaming/) for more details.
+   - `CAMERA_IP`: Camera IP address for image capture and if not set, `localhost` will be used. If you want to use images from the camera that is running the FixedIT Data Agent, this does not need to be set.
 
-2. **Upload the files to the FixedIT Data Agent**
+   ![Add Extra Telegraf Variables](.images/extra-telegraf-variables.png)
 
-   Upload all configuration files and scripts to your FixedIT Data Agent instance.
+6. Verify that all variables have been added correctly under "Extra Telegraf variables". Make sure that all required variables listed above are present and have the correct values. The optional variables can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
 
-3. **Enable the configuration files**
-
-   The system will begin capturing images at the specified interval and uploading them to your S3 bucket with timestamped filenames.
+   ![Verify Extra Telegraf Variables](.images/added-variables-list.png)
 
 ## Viewing Timelapses
 

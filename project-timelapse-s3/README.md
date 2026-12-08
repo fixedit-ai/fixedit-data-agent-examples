@@ -201,7 +201,7 @@ After creating the user and setting up the permissions, create access keys follo
    - `S3_BUCKET`: Target S3 bucket name
    - `CAPTURE_INTERVAL_SEC`: Image capture interval in seconds
 
-    **Optional variables:**
+   **Optional variables:**
 
    - `RESOLUTION`: Image resolution in `WIDTHxHEIGHT` format for example, `1920x1080`. The resolution must be supported by the camera. See [AXIS VAPIX documentation](https://developer.axis.com/vapix/network-video/video-streaming/) for more details.
    - `CAMERA_IP`: Camera IP address for image capture and if not set, `localhost` will be used. If you want to use images from the camera that is running the FixedIT Data Agent, this does not need to be set.

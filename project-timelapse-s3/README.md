@@ -193,7 +193,7 @@ After creating the user and setting up the permissions, create access keys follo
 
    ![Fill in VAPIX credentials](../.images/fill-in-vapix-credentials.png)
 
-5. On the Configuration tab, open Variables → "Extra Telegraf variables" and add the following variables:
+5. Under `Configuration->Variables`, look for the "Extra Telegraf variables" menu and add the following variables:
 
    **Required variables:**
    - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`: AWS credentials for S3 access
@@ -203,11 +203,11 @@ After creating the user and setting up the permissions, create access keys follo
 
    **Optional variables:**
    - `RESOLUTION`: Image resolution, if not set the default resolution will be used.
-   - `CAMERA_IP`: Camera IP address for image capture (optional; if not set, `localhost` will be used). If you want to use images from the camera that is running the FixedIT Data Agent, this does not need to be set.
+   - `CAMERA_IP`: Camera IP address for image capture and if not set, `localhost` will be used. If you want to use images from the camera that is running the FixedIT Data Agent, this does not need to be set.
 
    ![Add Extra Telegraf Variables](.images/extra-telegraf-variables.png)
 
-6. Verify that all variables have been added correctly under `Extra Telegraf variables`. Make sure that all required variables listed above are present and have the correct values. The optional variables can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
+6. Verify that all variables have been added correctly under "Extra Telegraf variables". Make sure that all required variables listed above are present and have the correct values. The optional variables can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
 
    ![Verify Extra Telegraf Variables](.images/added-variables-list.png)
 

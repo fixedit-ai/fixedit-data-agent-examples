@@ -21,7 +21,7 @@ The project is also a template for getting any value into the video. The `exec` 
 1. Disable the bundled configuration files under Configuration->Files.
 2. Upload and enable all `.conf` files under Configuration->Files by pressing the "Upload Config" button and then "Enable" next to the uploaded file.
 3. Upload `set_overlay_text.sh` by pressing the "Upload helper file" button and mark it as "Make Executable".
-4. Unselect the "Clear all values" slider under the "VAPIX credentials" section and input the username and password of a VAPIX account that has at least operator access.
+4. Unselect the "Clear all values" slider under the "VAPIX credentials" section and input the username and password of a VAPIX account that has at least operator access. See [Creating an Operator Account](#creating-an-operator-account) if you need to create one.
 5. Verify that you see blue lines in the "Logs" tab with the current CPU usage.
 6. Go to the camera's Video->Overlays tab and add a new "Linegraph" overlay widget, configure it to use `#D1` as data source.
    To use another modifier, for example `#D2`, go to Configuration->Variables and click the "+" button under "Extra Telegraf variables". Enter `OVERLAY_TEMPLATE_ID` as the "Variable name" and `2` as the "Variable value", then click "Add". Use `#D2` as the data source. The value is the number only, `2`, not `#D2`.
@@ -30,7 +30,7 @@ The project is also a template for getting any value into the video. The `exec` 
 
 ![Linegraph overlay widget](.images/cpu-overlay.png)
 
-## Creating an Operator Account using VAPIX
+## Creating an Operator Account
 
 1. Go to the `System->Accounts` tab in the left-hand menu and click the `Add account` button.
 

@@ -34,7 +34,9 @@ The project is also a template for getting any value into the video. The `exec` 
 
 The first place to look is the "Logs" tab in the FixedIT Data Agent. "Pipeline Data" shows the CPU values that Telegraf collects, and "Diagnostics" shows errors from Telegraf and from `set_overlay_text.sh`.
 
-Enable the `Debug` option in the FixedIT Data Agent for detailed logs. The helper script then also writes to `set_overlay_text.debug` in the `Helper files` section (refresh the page to see it).
+Enable the `Debug` option in the FixedIT Data Agent for detailed logs. The helper script then also writes to `set_overlay_text.debug` in the `Helper files` section (refresh the page to see it). The file is only created if the script can start.
+
+With `Debug` enabled, errors from the helper script are shown in "Diagnostics" as a list of numbers instead of text. Read them in `set_overlay_text.debug` instead, or turn `Debug` off.
 
 **Note**: Don't leave debug enabled long-term as it creates large log files.
 
@@ -44,13 +46,16 @@ The CPU plugin needs two samples to calculate the usage, so the first value appe
 
 ### The overlay is not updating
 
-If the CPU values show up in "Pipeline Data" but not in the video, the problem is between Telegraf and the camera. Look in "Diagnostics" for one of these errors:
+If the CPU values show up in "Pipeline Data" but not in the video, the problem is between Telegraf and the camera. Look in "Diagnostics" for one of these errors. They repeat every time Telegraf tries to send a value.
 
-- `curl: (22) The requested URL returned error: 401`: the VAPIX credentials are wrong or missing. The account needs at least operator access.
-- `fork/exec .../set_overlay_text.sh: permission denied`: the helper script was uploaded without "Make executable". Delete it and upload it again with the box ticked.
-- `fork/exec .../set_overlay_text.sh: no such file or directory`: the helper script is not uploaded, or it has Windows line endings. Upload it again with "Convert to Unix line endings" ticked.
+- `set_overlay_text.sh: VAPIX_USERNAME and VAPIX_PASSWORD must be set`: no VAPIX username or password is set. Enter them in the "VAPIX credentials" section, and check that "Clear all values" is turned off. When it is on, the username and password fields are hidden and the values are empty.
+- `set_overlay_text.sh: request failed for template_id=1 (exit 22): curl: (22) The requested URL returned error: 401`: the camera rejected the VAPIX username or password. Check them in the "VAPIX credentials" section.
+- `fork/exec .../set_overlay_text.sh: permission denied`: the helper script was uploaded without "Make executable". Delete it and upload it again with the box ticked. An executable script is shown in green with a `>_` icon in the "Helper files" list.
+- `fork/exec .../set_overlay_text.sh: no such file or directory`: the helper script is not uploaded. Upload it with "Upload Helper File".
 
-`Metric buffer overflow` warnings usually come together with these errors, since the values can't be sent and pile up.
+The first two errors come from the helper script. In "Diagnostics" they are on a line with `Command error:`, followed by a line that ends with `exited 1 with exit status 1`.
+
+From the third failed attempt, "Diagnostics" also shows `Metric buffer overflow; 1 metrics have been dropped`, since the values can't be sent and pile up.
 
 If there are no errors, check the data source of the overlay. The script writes to `#D1` by default, or to `#D2` if `OVERLAY_TEMPLATE_ID` is set to `2`. An overlay that uses another modifier shows nothing.
 

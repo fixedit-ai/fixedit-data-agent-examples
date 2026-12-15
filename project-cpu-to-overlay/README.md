@@ -18,14 +18,14 @@ This project shows how to get a value from the device into the video itself. Tel
 
 ### AXIS OS Compatibility
 
-- **Minimum AXIS OS version**: AXIS OS 11.11. (No previous versions of AXIS OS 11 have been tested, but OS version 10 has been confirmed not to work.)
+- **Minimum AXIS OS version**: AXIS OS 11.11 or newer.
 - **Required hardware**: A camera with an ARTPEC System on Chip (SoC) and at least ARTPEC-8. Cameras with Ambarella SoCs do not support overlay widgets.
-- **Required tools**: Uses `curl` to send requests to the VAPIX Dynamic Overlay API with Digest Authentication. Uses standard Unix utilities and POSIX shell (`sh`) to execute the helper script.
+- **Required tools**: Uses `curl` to send requests to the VAPIX Dynamic Overlay API with Digest Authentication. Uses standard Unix utilities and POSIX shell (`sh`) to execute the helper script. The guide depends on Overlay Widgets which was added in AXIS OS 11 (tested OK on AXIS OS 11.11, missing on AXIS OS 10, not tested in older AXIS OS 11.x), but older AXIS OS versions can use text overlays instead.
 
 ### FixedIT Data Agent Compatibility
 
-- **Minimum Data Agent version**: 1.5.0.
-- **Required features**: Uses the `inputs.cpu`, `outputs.file` and `outputs.exec` plugins, the `serializers.template` serializer, the `HELPER_FILES_DIR`, `VAPIX_USERNAME` and `VAPIX_PASSWORD` environment variables, and support for uploading and executing helper shell scripts.
+- **Minimum Data Agent version**: 1.5.0
+- **Required features**: Uses the `serializers.template` plugin added in v1.5.0.
 
 ## Quick Setup
 

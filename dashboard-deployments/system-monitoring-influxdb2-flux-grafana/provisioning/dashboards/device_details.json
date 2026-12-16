@@ -888,8 +888,16 @@
             "type": "influxdb",
             "uid": "${datasource}"
           },
-          "query": "  // Get latest local and external IP per device in one query\nfrom(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"${unique_identifier}\"] =~ /^${device:regex}$/)\n  // Select both relevant measurements\n  |> filter(fn: (r) =>\n    r[\"_measurement\"] == \"local_ip_addresses\" or\n    r[\"_measurement\"] == \"external_ip\"\n  )\n  // Group by device and measurement\n  |> group(columns: [\"${unique_identifier}\", \"_measurement\"])\n  // Get the latest entry for each\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 1)\n  // Reshape for clarity\n  |> pivot(\n    rowKey: [\"${unique_identifier}\"],\n    columnKey: [\"_measurement\"],\n    valueColumn: \"_value\"\n  )\n  // Optional: Rename columns for clarity\n  |> rename(columns: {\n    local_ip_addresses: \"Local IPs\",\n    external_ip: \"External IP\"\n  })\n  |> keep(columns: [\"${unique_identifier}\", \"Local IPs\", \"External IP\"])",
+          "query": "// Latest local IP for the selected device.\n// The stat panel prints every column. Keep the device identifier\n// so several selected devices stay distinguishable, and the address.\nfrom(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"${unique_identifier}\"] =~ /^${device:regex}$/)\n  // Filter on local IP measurement\n  |> filter(fn: (r) => r[\"_measurement\"] == \"local_ip_addresses\")\n  // Group by device to isolate each host\n  |> group(columns: [\"${unique_identifier}\"])\n  // Get the latest entry\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 1)\n  |> map(fn: (r) => ({\n    \"${unique_identifier}\": r[\"${unique_identifier}\"],\n    \"Local IPs\": r._value\n  }))",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${datasource}"
+          },
+          "query": "// Latest external IP for the selected device.\n// The stat panel prints every column. Keep the device identifier\n// so several selected devices stay distinguishable, and the address.\nfrom(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"${unique_identifier}\"] =~ /^${device:regex}$/)\n  // Filter on external IP measurement\n  |> filter(fn: (r) => r[\"_measurement\"] == \"external_ip\")\n  // Group by device to isolate each host\n  |> group(columns: [\"${unique_identifier}\"])\n  // Get the latest entry\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 1)\n  |> map(fn: (r) => ({\n    \"${unique_identifier}\": r[\"${unique_identifier}\"],\n    \"External IP\": r._value\n  }))",
+          "refId": "B"
         }
       ],
       "title": "Device IP",

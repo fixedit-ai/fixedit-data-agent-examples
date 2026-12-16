@@ -181,8 +181,8 @@ Color scheme:
 
 ### FixedIT Data Agent Compatibility
 
-- **Minimum Data Agent version**: v1.4.0.
-- **Required features**: Uses the `inputs.execd`, `processors.starlark` plugins and the `HELPER_FILES_DIR` environment variable set by the FixedIT Data Agent. Uses the `output_event` binary packaged with versions of the application 1.4.0 and above. The instructions are based on the new user interface in v1.6.0 and above.
+- **Minimum Data Agent version**: 1.6
+- **Required features**: Uses nested arguments (array) for the `inputs.exec` plugin, this is supported since Telegraf 1.39.0 which was added in FixedIT Data Agent v1.6.0. Uses the `inputs.execd`, `processors.starlark` plugins and the `HELPER_FILES_DIR` environment variable set by the FixedIT Data Agent. Uses the `output_event` binary packaged with versions of the application 1.4.0 and above. The instructions are based on the new user interface in v1.6.0 and above.
 
 ## Quick Setup
 

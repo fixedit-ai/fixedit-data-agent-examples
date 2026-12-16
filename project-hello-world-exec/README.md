@@ -79,8 +79,8 @@ This simple project demonstrates how to configure different inputs with differen
 
 ### FixedIT Data Agent Compatibility
 
-- **Minimum Data Agent version**: 1.1
-- **Required features**: `SYNC_INTERVAL_SECONDS` and `FLUSH_INTERVAL_SECONDS` environment variables (added in FixedIT Data Agent v1.1).
+- **Minimum Data Agent version**: 1.6
+- **Required features**: Uses nested arguments (array) for the `inputs.exec` plugin, this is supported since Telegraf 1.39.0 which was added in FixedIT Data Agent v1.6.0.
 
 ## Quick Setup
 

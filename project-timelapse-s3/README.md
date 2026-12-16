@@ -112,8 +112,8 @@ This approach makes timelapse functionality accessible to system integrators and
 
 ### FixedIT Data Agent Compatibility
 
-- **Minimum Data Agent version**: 1.5.0
-- **Required features**: Uses the `serializers.template` plugin which was added in FixedIT Data Agent 1.5.0. Uses the `input.exec` and `output.remotefile` plugins. Uses the `TELEGRAF_DEBUG`, `HELPER_FILES_DIR` and `DEVICE_PROP_*` environment variables which are available in all FixedIT Data Agent versions. Uses the `VAPIX_USERNAME` and `VAPIX_PASSWORD` environment variables which was added in FixedIT Data Agent v1.1.
+- **Minimum Data Agent version**: 1.6
+- **Required features**: Uses nested arguments (array) for the `inputs.exec` plugin, this is supported since Telegraf 1.39.0 which was added in FixedIT Data Agent v1.6.0. Uses the `serializers.template` plugin which was added in FixedIT Data Agent 1.5.0. Uses the `output.remotefile` plugin. Uses the `TELEGRAF_DEBUG`, `HELPER_FILES_DIR` and `DEVICE_PROP_*` environment variables which are available in all FixedIT Data Agent versions. Uses the `VAPIX_USERNAME` and `VAPIX_PASSWORD` environment variables which was added in FixedIT Data Agent v1.1.
 
 ## Create an S3 Bucket in AWS
 

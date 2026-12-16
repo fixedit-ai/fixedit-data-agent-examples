@@ -17,6 +17,7 @@ Human-oriented overview and example links: [README.md](./README.md).
   - [How to learn from existing examples](#how-to-learn-from-existing-examples)
 - [Axis device environment](#axis-device-environment)
   - [Shell on devices](#shell-on-devices)
+    - [VAPIX authentication in shell scripts](#vapix-authentication-in-shell-scripts)
 - [Components](#components)
   - [FixedIT Data Agent](#fixedit-data-agent)
     - [Live Logs in the Data Agent UI](#live-logs-in-the-data-agent-ui)
@@ -110,6 +111,28 @@ The FixedIT Data Agent addresses this differently: you install one standardized 
 Bash is not available on Axis devices. Any `.sh` used on-device must be portable `/bin/sh` (see [.coderabbit.yaml](./.coderabbit.yaml) for full shell rules when contributing here). Host-only test scripts may use bash if documented as host-only.
 
 Getting this wrong is one of the most common reasons an example works on a developer laptop but fails on the device.
+
+#### VAPIX authentication in shell scripts
+
+Shell scripts that call VAPIX on the device use `curl --anyauth` with `VAPIX_USERNAME` and `VAPIX_PASSWORD`. The URL defaults to `http://127.0.0.1`.
+
+`curl --anyauth` reads the `WWW-Authenticate` challenge and retries with the strongest method the device offers:
+
+| Where the request goes  | Method curl selects                                 |
+| ----------------------- | --------------------------------------------------- |
+| AXIS OS 11 and 12, HTTP | Digest                                              |
+| AXIS OS 13, `127.0.0.1` | Basic. This loopback address does not allow Digest. |
+| HTTPS                   | Typically Digest                                    |
+
+`--basic` fails on devices that only offer Digest on HTTP. `--digest` fails on AXIS OS 13 localhost. One flag covers both.
+
+Basic credentials on `127.0.0.1` stay on the device. A camera that is not the local device should use HTTPS, still with `--anyauth`. `--insecure` might be needed for a self-signed certificate, but it is not recommended for secure deployments.
+
+`curl --anyauth` works on AXIS OS 11, 12, and 13 localhost, so it is not an AXIS OS compatibility constraint. Mention authentication in a project README compatibility section only when that project depends on one specific method.
+
+In-repo references: [trigger_strobe.sh](./project-strobe-color-from-github-workflow/trigger_strobe.sh), [overlay_manager.sh](./project-time-in-area-analytics/overlay_manager.sh), [axis_image_consumer.sh](./project-timelapse-s3/axis_image_consumer.sh).
+
+Sources: [How to handle breaking changes when upgrading devices to AXIS OS 13](https://www.axis.com/dam/public/permalink/290069/how-to-handle-breaking-changes-when-upgrading-devices-to-axis-os-13-en-US_290069.pdf) (localhost does not allow Digest), [VAPIX authentication](https://developer.axis.com/vapix/authentication/).
 
 ## Components
 

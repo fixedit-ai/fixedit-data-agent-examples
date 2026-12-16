@@ -66,7 +66,9 @@ reviews:
         3) Developer-oriented notes (local testing, implementation details)
 
         **Key README Requirements**:
-        - Include compatibility sections for both AXIS OS and FixedIT Data Agent versions
+        - Include compatibility sections for both AXIS OS and FixedIT Data Agent versions.
+          Mention authentication there only when the project depends on one specific method.
+          curl --anyauth for on-device VAPIX does not, so leave it out of those notes.
         - Explain host testing and its limitations and why certain parts require actual Axis devices
         - Provide clear troubleshooting guidance right after the quick setup
         - Use visual diagrams (mermaid) to explain system flows
@@ -125,6 +127,15 @@ reviews:
         with the .debug suffix. This log can be more verbose and make use of multiple lines.
         When TELEGRAF_DEBUG is not set, logging to file should not be enabled since it can fill
         the flash storage or wear out the storage chip.
+
+        VAPIX calls from a shell script use `curl --anyauth` with `VAPIX_USERNAME` and
+        `VAPIX_PASSWORD` against `http://127.0.0.1` unless the project documents another host.
+        Do not hardcode `--digest` or `--basic`. AXIS OS 11, 12, and 13 have different
+        authentication requirements. `--anyauth` is compatible with all of them.
+        A camera that is not the local device should use HTTPS, still with `--anyauth`.
+        `--insecure` might be needed for a self-signed certificate, but it is not
+        recommended for secure deployments. The full explanation is in AGENTS.md under
+        "VAPIX authentication in shell scripts".
     - path: "**/*.md"
       instructions: >-
         Documentation files should clearly communicate the dual audience: (1) server-side

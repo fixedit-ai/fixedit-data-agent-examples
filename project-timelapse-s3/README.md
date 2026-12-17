@@ -86,6 +86,9 @@ This approach makes timelapse functionality accessible to system integrators and
   - [Create a new bucket](#create-a-new-bucket)
   - [Create a user for the FixedIT Data Agent](#create-a-user-for-the-fixedit-data-agent)
   - [Create a user for the viewer script](#create-a-user-for-the-viewer-script)
+- [Use SeaweedFS instead of AWS S3](#use-seaweedfs-instead-of-aws-s3)
+  - [Start SeaweedFS](#start-seaweedfs)
+  - [Change the remote in the configuration](#change-the-remote-in-the-configuration)
 - [Quick Setup](#quick-setup)
 - [Viewing Timelapses](#viewing-timelapses)
 - [Troubleshooting](#troubleshooting)
@@ -174,6 +177,30 @@ Click "Next" and then "Create access key". Copy both the access key ID and secre
 Repeat the same steps as for the FixedIT Data Agent user above, but this time, select all S3 actions (including listing and viewing data).
 
 After creating the user and setting up the permissions, create access keys following the same process as above. You will need these credentials to view the timelapse videos using the viewer script.
+
+## Use SeaweedFS instead of AWS S3
+
+Instead of AWS S3, you can upload the images to your own S3-compatible storage. This section shows how to run [SeaweedFS](https://github.com/seaweedfs/seaweedfs) in Docker.
+
+### Start SeaweedFS
+
+```bash
+docker run -d --name seaweedfs -p 8333:8333 -v weed-data:/data -e AWS_ACCESS_KEY_ID=admin -e AWS_SECRET_ACCESS_KEY=secret -e S3_BUCKET=timelapse chrislusf/seaweedfs mini -dir=/data
+```
+
+This starts SeaweedFS with the S3 API on port `8333`. `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` set the credentials, and `S3_BUCKET` creates the bucket `timelapse`. Replace `admin` and `secret` with your own values.
+
+`weed mini` runs all SeaweedFS components in one container and is meant for testing and development.
+
+### Change the remote in the configuration
+
+In `timelapse-to-s3.conf`, change `provider=AWS` to `provider=SeaweedFS` and replace `region=${AWS_REGION}` with `endpoint='${S3_ENDPOINT}'` in both `remote` lines:
+
+```toml
+remote = "s3,provider=SeaweedFS,access_key_id=${AWS_ACCESS_KEY_ID},secret_access_key=${AWS_SECRET_ACCESS_KEY},endpoint='${S3_ENDPOINT}':${S3_BUCKET}"
+```
+
+In `Extra env`, set `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to the same values as in the Docker command, and `S3_BUCKET` to `timelapse`. Add `S3_ENDPOINT` with the address of the computer running SeaweedFS, for example `http://192.168.0.10:8333`. Do not use `localhost`, since the camera would then try to connect to itself.
 
 ## Quick Setup
 

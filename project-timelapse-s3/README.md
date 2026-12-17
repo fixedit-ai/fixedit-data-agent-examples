@@ -86,6 +86,10 @@ This approach makes timelapse functionality accessible to system integrators and
   - [Create a new bucket](#create-a-new-bucket)
   - [Create a user for the FixedIT Data Agent](#create-a-user-for-the-fixedit-data-agent)
   - [Create a user for the viewer script](#create-a-user-for-the-viewer-script)
+- [Use MinIO instead of AWS S3](#use-minio-instead-of-aws-s3)
+  - [Start MinIO](#start-minio)
+  - [Create a bucket](#create-a-bucket)
+  - [Change the remote in the configuration](#change-the-remote-in-the-configuration)
 - [Quick Setup](#quick-setup)
 - [Viewing Timelapses](#viewing-timelapses)
 - [Troubleshooting](#troubleshooting)
@@ -174,6 +178,32 @@ Click "Next" and then "Create access key". Copy both the access key ID and secre
 Repeat the same steps as for the FixedIT Data Agent user above, but this time, select all S3 actions (including listing and viewing data).
 
 After creating the user and setting up the permissions, create access keys following the same process as above. You will need these credentials to view the timelapse videos using the viewer script.
+
+## Use MinIO instead of AWS S3
+
+Instead of AWS S3, you can upload the images to your own S3-compatible storage. This section shows how to run [MinIO](https://min.io/) in Docker. MinIO no longer publishes official Docker images, so this example uses the image from Chainguard.
+
+### Start MinIO
+
+```bash
+docker run -d --name minio -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin -v minio-data:/data cgr.dev/chainguard/minio:latest server /data --console-address ":9001"
+```
+
+Port `9000` is the S3 API and port `9001` is the web console. Replace `minioadmin` with your own username and password.
+
+### Create a bucket
+
+Open `http://localhost:9001` in a browser and log in with the username and password from the command above. Click "Create Bucket" and give the bucket a name, for example `timelapse`.
+
+### Change the remote in the configuration
+
+In `timelapse-to-s3.conf`, change `provider=AWS` to `provider=Minio` and replace `region=${AWS_REGION}` with `endpoint='${S3_ENDPOINT}'` in both `remote` lines:
+
+```toml
+remote = "s3,provider=Minio,access_key_id=${AWS_ACCESS_KEY_ID},secret_access_key=${AWS_SECRET_ACCESS_KEY},endpoint='${S3_ENDPOINT}':${S3_BUCKET}"
+```
+
+In `Extra env`, set `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to the MinIO username and password, and `S3_BUCKET` to the bucket name. Add `S3_ENDPOINT` with the address of the computer running MinIO, for example `http://192.168.1.10:9000`. Do not use `localhost`, since the camera would then try to connect to itself.
 
 ## Quick Setup
 

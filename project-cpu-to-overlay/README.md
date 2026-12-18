@@ -1,0 +1,84 @@
+# CPU Usage on Overlay
+
+This project demonstrates how to monitor CPU usage on an AXIS device using the [FixedIT Data Agent](https://fixedit.ai/products-data-agent).
+
+Telegraf collects the device's total CPU usage, prints it in the FixedIT Data Agent logs, and shows it as a dynamic overlay on the camera's video stream.
+
+## How It Works
+
+## Why Choose This Approach?
+
+With the FixedIT Data Agent, you can create your own edge-based workflows and automations that run directly in the Axis devices. You can do this without knowing anything about the Axis [ACAP SDK](https://www.axis.com/for-developers/acap), C and C++ programming. This makes the edge available to a much wider audience of developers, system integrators and IT professionals.
+
+This project shows how to get a value from the device into the video itself. Telegraf reads the CPU usage, and the `exec` output passes it to a small shell script that updates an overlay through the camera's VAPIX API. The same pattern works for any value you can collect with Telegraf, such as memory usage.
+
+## Table Of Contents
+
+## Compatibility
+
+### AXIS OS Compatibility
+
+- **Minimum AXIS OS version**: AXIS OS 11.11 or newer.
+- **Required hardware**: A device with an ARTPEC System on Chip (SoC) and at least ARTPEC-8. Devices with Ambarella SoCs do not support overlay widgets.
+- **Required tools**: Uses `curl` to send requests to the VAPIX Dynamic Overlay API with Digest Authentication. Uses standard Unix utilities and POSIX shell (`sh`) to execute the helper script. The guide depends on Overlay Widgets which was added in AXIS OS 11 (tested OK on AXIS OS 11.11, missing on AXIS OS 10, not tested in older AXIS OS 11.x), but older AXIS OS versions can use text overlays instead.
+
+### FixedIT Data Agent Compatibility
+
+- **Minimum Data Agent version**: 1.5.0
+- **Required features**: Uses the `serializers.template` plugin added in v1.5.0.
+
+## Quick Setup
+
+1. Disable the bundled configuration files under `Configuration->Files`.
+
+   ![Disable bundled config files](../.images/configuration-page-disable-bundled.png)
+
+2. Upload and enable all `.conf` files under `Configuration->Files` by pressing the "Upload Config" button and then "Enable" next to the uploaded file.
+
+   ![Enable project config files](.images/config-page.png)
+
+3. Upload `set_overlay_text.sh` by pressing the "Upload helper file" button and mark it as "Make Executable". Leave "Convert to Unix line endings" checked.
+
+   ![Upload Helper File](.images/helper-file.png)
+
+4. Under `Configuration->Variables`, turn off the "Clear all values" slider in the "VAPIX credentials" section, enter the username and password of a VAPIX account with at least operator access, and press "Save".
+
+   ![Fill in VAPIX credentials](../.images/fill-in-vapix-credentials.png)
+
+5. Open `Logs->Pipeline Data` and check that a line with the current CPU usage appears once per interval. The interval is `SYNC_INTERVAL_SECONDS` under `Configuration->Variables` (60 seconds by default). The first overlay update can take about two intervals: the first CPU sample establishes a baseline, and the second lets the plugin calculate usage from the change between samples ([see `config_agent.conf`](config_agent.conf#L4-L6)).
+
+   ![Displayed CPU usage logs](.images/cpu-usage.png)
+
+6. In the camera's `Video->Overlays` tab, add a "Linegraph" overlay widget and set its data source to `#D1`. For details about the `#D1` modifier and how it is selected, see [How It Works](#how-it-works). If "Linegraph" is not available, see [Compatibility](#compatibility). It may require a newer AXIS OS version or a camera SoC that supports overlay widgets.
+   To use another modifier, for example `#D2`, go to Configuration->Variables and click the "+" button under "Extra Telegraf variables". Enter `OVERLAY_TEMPLATE_ID` as the "Variable name" and `2` as the "Variable value", then click "Add". Use `#D2` as the data source. The value is the number only, `2`, not `#D2`.
+
+   The overlay widgets also list `#D0`. It shows the same value as the `#D` modifier, which has no number. This project can't write to `#D0` or `#D`, since `OVERLAY_TEMPLATE_ID` only accepts the numbers 1 to 16. The camera rejects `0` with the error "Invalid index: 0".
+
+   ![Linegraph overlay widget](.images/cpu-overlay.png)
+
+7. After one to two sync intervals, open the live view and confirm that the CPU usage is displayed in the Linegraph overlay. With the default `SYNC_INTERVAL_SECONDS` value, this normally takes up to two minutes.
+
+   ![Linegraph live view](.images/cpu-overlay-live-view.png)
+
+## Files
+
+- `config_agent.conf`: Sets the global Telegraf collection and flush intervals.
+- `config_input_cpu.conf`: Collects total CPU usage as the `cpu_sample` metric.
+- `config_output_logs.conf`: Writes `cpu_sample` metrics to the FixedIT Data Agent logs.
+- `config_output_overlay.conf`: Sends `cpu_sample` metrics to the camera overlay by running `set_overlay_text.sh`.
+- `set_overlay_text.sh`: Helper script run by `config_output_overlay.conf`. This updates the overlay text through the VAPIX API.
+
+## Configuration Details
+
+The CPU input (`config_input_cpu.conf`) collects total CPU usage once per interval and names the measurement `cpu_sample` instead of `cpu`. This keeps it separate from the bundled config, which also uses `cpu`. Both outputs use `namepass = ["cpu_sample"]`, so they only receive this measurement.
+
+Each value goes to two places, rounded to a whole number:
+
+- The logs output (`config_output_logs.conf`) writes it to `stdout`, which the FixedIT Data Agent shows in `Logs->Pipeline Data`.
+- The overlay output (`config_output_overlay.conf`) passes it to `set_overlay_text.sh`, which sets overlay modifier `#D1` by default. The modifier can be changed through `OVERLAY_TEMPLATE_ID`.
+
+The project uses these variables from `Configuration->Variables`:
+
+- `SYNC_INTERVAL_SECONDS` and `FLUSH_INTERVAL_SECONDS`: how often CPU usage is collected and written.
+- `VAPIX_USERNAME` and `VAPIX_PASSWORD`: the camera account the helper script uses to update the overlay.
+- `TELEGRAF_DEBUG`: when `true`, the helper script also writes a debug log to `set_overlay_text.debug` in the helper files directory.

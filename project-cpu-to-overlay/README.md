@@ -14,6 +14,18 @@ This project shows how to get a value from the device into the video itself. Tel
 
 ## Table Of Contents
 
+- [CPU Usage on Overlay](#cpu-usage-on-overlay)
+- [How It Works](#how-it-works)
+- [Why Choose This Approach?](#why-choose-this-approach)
+- [Compatibility](#compatibility)
+  - [AXIS OS Compatibility](#axis-os-compatibility)
+  - [FixedIT Data Agent Compatibility](#fixedit-data-agent-compatibility)
+- [Quick Setup](#quick-setup)
+- [Creating an Operator Account using VAPIX](#creating-an-operator-account-using-vapix)
+- [Troubleshooting](#troubleshooting)
+- [Files](#files)
+- [Configuration Details](#configuration-details)
+
 ## Compatibility
 
 ### AXIS OS Compatibility

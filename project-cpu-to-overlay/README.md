@@ -6,6 +6,12 @@ Telegraf collects the device's total CPU usage, prints it in the FixedIT Data Ag
 
 ## How It Works
 
+At each sync interval, Telegraf samples total CPU usage and reports the active percentage as a `cpu_sample` metric. The first sample establishes a baseline, the next lets Telegraf calculate usage. The value is rounded to a whole number and sent to two outputs:
+
+One prints it in the FixedIT Data Agent’s `Logs->Pipeline Data` tab, and the other passes it to `set_overlay_text.sh`.
+
+The helper script uses the VAPIX Dynamic Overlay API with Digest Authentication to update a camera overlay modifier.
+
 ## Why Choose This Approach?
 
 With the FixedIT Data Agent, you can create your own edge-based workflows and automations that run directly in the Axis devices. You can do this without knowing anything about the Axis [ACAP SDK](https://www.axis.com/for-developers/acap), C and C++ programming. This makes the edge available to a much wider audience of developers, system integrators and IT professionals.

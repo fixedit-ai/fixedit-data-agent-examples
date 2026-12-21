@@ -34,9 +34,13 @@ flowchart TD
     XVapix["VAPIX_USERNAME<br/>VAPIX_PASSWORD"]
     XVapix --> B1
 
-    XAws["AWS_ACCESS_KEY_ID<br/>AWS_SECRET_ACCESS_KEY<br/>AWS_REGION<br/>S3_BUCKET"]
+    XAws["AWS_ACCESS_KEY_ID<br/>AWS_REGION<br/>S3_BUCKET"]
     XAws --> B4
     XAws --> B5
+
+    XAwsSecret["Telegraf secret:<br/>aws_secret_access_key"]
+    XAwsSecret --> B4
+    XAwsSecret --> B5
 
     subgraph "axis_image_consumer.sh"
         B1["📥 VAPIX API Call<br/>Fetch JPEG image"] --> B2["🔄 Base64 Encode<br/>Metric field only"]
@@ -60,6 +64,7 @@ flowchart TD
     style XMeta fill:#f5f5f5,stroke:#9e9e9e
     style XVapix fill:#f5f5f5,stroke:#9e9e9e
     style XAws fill:#f5f5f5,stroke:#9e9e9e
+    style XAwsSecret fill:#f5f5f5,stroke:#9e9e9e
 ```
 
 ## Why Choose This Approach?
@@ -113,7 +118,7 @@ This approach makes timelapse functionality accessible to system integrators and
 ### FixedIT Data Agent Compatibility
 
 - **Minimum Data Agent version**: 1.6
-- **Required features**: Uses nested arguments (array) for the `inputs.exec` plugin, this is supported since Telegraf 1.39.0 which was added in FixedIT Data Agent v1.6.0. Uses the `serializers.template` plugin which was added in FixedIT Data Agent 1.5.0. Uses the `output.remotefile` plugin. Uses the `TELEGRAF_DEBUG`, `HELPER_FILES_DIR` and `DEVICE_PROP_*` environment variables which are available in all FixedIT Data Agent versions. Uses the `VAPIX_USERNAME` and `VAPIX_PASSWORD` environment variables which was added in FixedIT Data Agent v1.1.
+- **Required features**: Uses nested arguments (array) for the `inputs.exec` plugin, this is supported since Telegraf 1.39.0 which was added in FixedIT Data Agent v1.6.0. Uses the `serializers.template` plugin which was added in FixedIT Data Agent 1.5.0. Uses the `output.remotefile` plugin. Uses the `secretstores.os` plugin which was added in FixedIT Data Agent 1.6.0. Uses the `TELEGRAF_DEBUG`, `HELPER_FILES_DIR` and `DEVICE_PROP_*` environment variables which are available in all FixedIT Data Agent versions. Uses the `VAPIX_USERNAME` and `VAPIX_PASSWORD` environment variables which was added in FixedIT Data Agent v1.1.
 
 ## Create an S3 Bucket in AWS
 
@@ -196,7 +201,7 @@ After creating the user and setting up the permissions, create access keys follo
 5. Under `Configuration->Variables`, look for the "Extra Telegraf variables" menu and add the following variables:
 
    **Required variables:**
-   - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`: AWS credentials for S3 access
+   - `AWS_ACCESS_KEY_ID`: AWS access key ID for S3 access
    - `AWS_REGION`: AWS region (depends on your S3 bucket setup)
    - `S3_BUCKET`: Target S3 bucket name
    - `CAPTURE_INTERVAL_SEC`: Image capture interval in seconds
@@ -207,7 +212,9 @@ After creating the user and setting up the permissions, create access keys follo
 
    ![Add Extra Telegraf Variables](.images/extra-telegraf-variables.png)
 
-6. Verify that all variables have been added correctly under "Extra Telegraf variables". Make sure that all required variables listed above are present and have the correct values. The optional variables can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
+6. Under `Configuration->Variables`, look for the "Telegraf secrets" menu and add a secret named `aws_secret_access_key` with your AWS secret access key as the value. Do not mark the "Obfuscate for remotefile" checkbox.
+
+7. Verify that all variables have been added correctly under "Extra Telegraf variables". Make sure that all required variables listed above are present and have the correct values. The optional variables can also be added if you want to customize the image resolution or camera IP address. If not set, the default settings will be used.
 
    ![Verify Extra Telegraf Variables](.images/added-variables-list.png)
 
@@ -245,7 +252,7 @@ Since the upload happens asynchronously, there is not always an immediate status
 
 Upload failures could be due to:
 
-- **Invalid AWS credentials**: Check that your `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are correct
+- **Invalid AWS credentials**: Check that your `AWS_ACCESS_KEY_ID` variable and `aws_secret_access_key` secret are correct
 - **Incorrect bucket name**: Verify that your `S3_BUCKET` parameter matches an existing S3 bucket
 - **Wrong AWS region**: Ensure your `AWS_REGION` parameter matches the region where your S3 bucket is located
 - **Network connectivity issues**: The device may not have internet access or firewall rules may be blocking S3 connections

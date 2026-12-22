@@ -115,25 +115,28 @@ TODO
 The configuration processes image health events in the following stages:
 
 1. **Subscribe to image health events** (`inputs.execd`)
+
    Subscribes to the stateful `AXISImageHealthAnalytics` event through the
    `event_handler` helper binary.
 
 2. **Ignore the initial state report** (`processors.defaults` +
    `processors.cumulative_sum`)
-   Adds `state_change = 1` to each event and maintains a running
-   `state_change_sum`. This distinguishes a later clear event from the first
-   clear report received when the subscription starts.
+
+   Gives each event an increasing number, starting at 1. When the subscription
+   starts, the first event only reports the current state, so a clear with
+   number 1 is not sent to ntfy.
 
 3. **Separate activations and clears** (`processors.override`)
-   Renames each event to either `health_event_activated` or
-   `health_event_deactivated`, making the event type explicit for downstream
-   processing.
+
+   Renames each `Any-Active-Events` event to `health_event_activated` when its
+   `active` field is true, and to `health_event_deactivated` otherwise.
 
 4. **Create a periodic alarm summary** (`processors.converter` +
    `aggregators.valuecounter`)
-   Keeps the `Cause` field as a separate tag and counts activations by cause.
-   Every `STATS_PERIOD`, it emits `image_health_stats` with the number of
-   activations for each cause during that period.
+
+   Counts the activations for each cause. Every `STATS_PERIOD`, it emits
+   `image_health_stats` with the number of activations for each cause during
+   that period.
 
 5. **Track incidents since the last quiet period** (`processors.defaults` +
    `inputs.mock` + `processors.cumulative_sum`)
@@ -146,22 +149,22 @@ The configuration processes image health events in the following stages:
    expire.
 
 6. **Limit notification volume** (`processors.clone`)
-   Allows a notification copy to be created for activations and clears until
-   the activation count reaches `NOTIFY_MAX_BEFORE_PAUSE`. When a cause exceeds
-   that limit, the configuration creates a
-   `health_event_notifications_paused` event instead.
+
+   Creates a notification copy of each activation and clear while its count is
+   at most `NOTIFY_MAX_BEFORE_PAUSE`. The first activation above the limit
+   creates one `health_event_notifications_paused` event instead. No more
+   activation notifications are sent for that cause until the streak resets.
 
 7. **Send logs and notifications** (`outputs.file` and `outputs.http`)
+
    The file outputs show events in the Logs tab for debugging. The HTTP outputs
    send the corresponding event to ntfy.
 
-   NTfy notifications differ by message type:
-   - Activations use a high priority and the alarm title.
-   - Clears use the default priority and the alarm-cleared title.
-   - Paused notifications use the maximum priority.
-   - Periodic summaries use a digest title.
-
----
+   ntfy notifications differ by message type:
+   - Activations: title "Image health event", high priority.
+   - Clears: title "Image health event", default priority.
+   - Paused notifications: title "Image health notifications paused", maximum priority.
+   - Periodic summaries: title "Image health digest", default priority.
 
 ### The Value Counter Aggregator
 

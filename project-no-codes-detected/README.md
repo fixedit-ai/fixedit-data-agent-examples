@@ -42,6 +42,7 @@ Color scheme:
   - [AXIS OS Compatibility](#axis-os-compatibility)
   - [FixedIT Data Agent Compatibility](#fixedit-data-agent-compatibility)
 - [Quick Setup](#quick-setup)
+- [Local Testing on Host](#local-testing-on-host)
 
 <!-- tocstop -->
 
@@ -69,3 +70,47 @@ Then create an overlay to show the alert on the video stream:
 
 1. Go to the camera's System->Events tab and create a new rule with the "FixedIT No QR Code" event as a condition. Select the "Use overlay text while the rule is active" action. Set a text like "NO CODES DETECTED!".
 2. Go to the camera's Video->Overlays tab and add a new "Text" overlay widget, configure it to use `#D` as data source.
+
+## Local Testing on Host
+
+You can test the counting and alert logic locally with Telegraf in [Docker Desktop](https://www.docker.com/products/docker-desktop/) before deploying to your Axis device.
+
+The `event_handler` program only exists on the camera, so the host test in `test_files/test_no_codes_detected.conf` reads codes from `/tmp/codes.txt` inside the container and only prints the alert to stdout. The heartbeat and the Starlark processor are the same as in `no_codes_detected.conf`.
+
+The commands below are for PowerShell. Run them from the `project-no-codes-detected` folder.
+
+Start Telegraf in the background with a 5 second gap:
+
+```powershell
+docker run -d --rm --name no-codes-test -e NO_CODE_GAP_MS=5000 -v ${PWD}:/project telegraf:1.39 sh -c "touch /tmp/codes.txt && telegraf --config /project/test_files/test_no_codes_detected.conf"
+```
+
+Wait about 10 seconds and check the log. No codes have arrived, so the alert is active:
+
+```powershell
+docker logs no-codes-test 2>&1 | Select-String "no_code_alert|code counted"
+```
+
+```txt
+D! [processors.starlark] no_code_alert active=True
+```
+
+Simulate a decoded QR code:
+
+```powershell
+docker exec no-codes-test sh -c "echo CodeDecodedEvent count=1i >> /tmp/codes.txt"
+```
+
+Wait about 10 seconds and check the log again. The alert turns off at once, and turns on again after the next full period without codes:
+
+```txt
+D! [processors.starlark] code counted code_type=None value=None count=1
+D! [processors.starlark] no_code_alert active=False
+D! [processors.starlark] no_code_alert active=True
+```
+
+Stop the test:
+
+```powershell
+docker stop no-codes-test
+```

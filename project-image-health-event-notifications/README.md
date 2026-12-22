@@ -105,7 +105,7 @@ TODO
 
 ## Files
 
-- `image-health-to-ntfy.conf` Handles event subscriptions, counting,
+- `image-health-to-ntfy.conf`: Handles event subscriptions, counting,
   muting, logging, and sending notifications and digests to ntfy.
 
 ## Configuration Details

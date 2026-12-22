@@ -64,7 +64,6 @@ flowchart TD
         direction LR
         L1["Input nodes / data ingestion"]
         L2["Output nodes / notifications"]
-        L3["Configuration data"]
         L4["Processing / decisions"]
     end
 

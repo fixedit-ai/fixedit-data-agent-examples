@@ -20,17 +20,21 @@ This project shows how to get a value from the device into the video itself. Tel
 
 ## Table Of Contents
 
-- [CPU Usage on Overlay](#cpu-usage-on-overlay)
-- [How It Works](#how-it-works)
-- [Why Choose This Approach?](#why-choose-this-approach)
+<!-- toc -->
+
 - [Compatibility](#compatibility)
   - [AXIS OS Compatibility](#axis-os-compatibility)
   - [FixedIT Data Agent Compatibility](#fixedit-data-agent-compatibility)
 - [Quick Setup](#quick-setup)
-- [Creating an Operator Account using VAPIX](#creating-an-operator-account-using-vapix)
+- [Creating an Operator Account](#creating-an-operator-account)
 - [Troubleshooting](#troubleshooting)
+  - [No CPU values in the Logs tab](#no-cpu-values-in-the-logs-tab)
+  - [The overlay is not updating](#the-overlay-is-not-updating)
+  - [No "Linegraph" widget on the camera](#no-linegraph-widget-on-the-camera)
 - [Files](#files)
 - [Configuration Details](#configuration-details)
+
+<!-- tocstop -->
 
 ## Compatibility
 

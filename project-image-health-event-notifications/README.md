@@ -109,7 +109,59 @@ TODO
 
 ## Configuration Details
 
-TODO
+The configuration processes image health events in the following stages:
+
+1. **Subscribe to image health events** (`inputs.execd`)
+
+   Subscribes to the stateful `AXISImageHealthAnalytics` event through the
+   `event_handler` helper binary.
+
+2. **Ignore the initial state report** (`processors.defaults` +
+   `processors.cumulative_sum`)
+
+   Gives each event an increasing number, starting at 1. When the subscription
+   starts, the first event only reports the current state, so a clear with
+   number 1 is not sent to ntfy.
+
+3. **Separate activations and clears** (`processors.override`)
+
+   Renames each `Any-Active-Events` event to `health_event_activated` when its
+   `active` field is true, and to `health_event_deactivated` otherwise.
+
+4. **Create a periodic alarm summary** (`processors.converter` +
+   `aggregators.valuecounter`)
+
+   Counts the activations for each cause. Every `STATS_PERIOD`, it emits
+   `image_health_stats` with the number of activations for each cause during
+   that period.
+
+5. **Track incidents since the last quiet period** (`processors.defaults` +
+   `inputs.mock` + `processors.cumulative_sum`)
+   Tracks an increasing activation streak separately for each cause. The streak
+   stored in `incident_sum` resets after `ALARM_QUIET_PERIOD` without another
+   activation of that cause.
+
+   The mock input creates a metric every second. This gives the cumulative
+   counter a periodic signal that allows it to detect when a streak should
+   expire.
+
+6. **Limit notification volume** (`processors.clone`)
+
+   Creates a notification copy of each activation and clear while its count is
+   at most `NOTIFY_MAX_BEFORE_PAUSE`. The first activation above the limit
+   creates one `health_event_notifications_paused` event instead. No more
+   activation notifications are sent for that cause until the streak resets.
+
+7. **Send logs and notifications** (`outputs.file` and `outputs.http`)
+
+   The file outputs show events in the Logs tab for debugging. The HTTP outputs
+   send the corresponding event to ntfy.
+
+   ntfy notifications differ by message type:
+   - Activations: title "Image health event", high priority.
+   - Clears: title "Image health event", default priority.
+   - Paused notifications: title "Image health notifications paused", maximum priority.
+   - Periodic summaries: title "Image health digest", default priority.
 
 ### The Value Counter Aggregator
 

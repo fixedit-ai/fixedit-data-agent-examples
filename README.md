@@ -16,6 +16,7 @@ This README explains the high-level overview of the different projects. Each pro
   - [Visualizing a GitHub Workflow Status with an Axis Strobe](#visualizing-a-github-workflow-status-with-an-axis-strobe)
   - [Creating a Timelapse with AWS S3 Upload](#creating-a-timelapse-with-aws-s3-upload)
   - [Time-in-Area Analytics](#time-in-area-analytics)
+  - [CPU Usage on Overlay](#cpu-usage-on-overlay)
 - [Developer Tools](#developer-tools)
   - [Combine Configuration Files and Scripts](#combine-configuration-files-and-scripts)
 - [Using LLM agents for development](#using-llm-agents-for-development)
@@ -210,6 +211,26 @@ flowchart TD
     style C1 fill:#ffebee,stroke:#e53935
     style C2 fill:#ffebee,stroke:#e53935
     style C3 fill:#e3f2fd,stroke:#1565c0
+```
+
+### CPU Usage on Overlay
+
+The [CPU Usage on Overlay](./project-cpu-to-overlay) project shows the device's CPU usage in the video stream. Telegraf measures the total CPU usage at a regular interval, and a small helper script writes the value to a dynamic overlay through the camera's VAPIX API. A "Linegraph" overlay widget then draws it as a graph on the live video. The same approach works for any value Telegraf can collect, and is a good starting point for your own overlay projects.
+
+![Linegraph overlay widget](./project-cpu-to-overlay/.images/cpu-overlay.png)
+
+The following diagram shows the data flow of the CPU Usage on Overlay project. For more details see the [README](./project-cpu-to-overlay/README.md) in the `project-cpu-to-overlay` directory.
+
+```mermaid
+flowchart LR
+    A["📹 Camera<br/>CPU usage"] --> B["FixedIT Data Agent<br/>Measure CPU usage"]
+    B --> C["set_overlay_text.sh<br/>VAPIX dynamic overlay"]
+    C --> D["🎬 Live video<br/>Linegraph on #D1"]
+
+    style A fill:#e8f5e9,stroke:#43a047
+    style B fill:#f3e5f5,stroke:#8e24aa
+    style C fill:#fff3e0,stroke:#ef6c00
+    style D fill:#e3f2fd,stroke:#1565c0
 ```
 
 ## Developer Tools

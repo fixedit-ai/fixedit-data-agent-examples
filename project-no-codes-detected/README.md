@@ -34,6 +34,14 @@ Color scheme:
 - Light gray: Environment variables
 - White: External systems
 
+## Why Choose This Approach?
+
+**No C/C++ development required!** The whole alarm is one Telegraf configuration file that you upload to the [FixedIT Data Agent](https://fixedit.ai/products-data-agent/). There is no ACAP to build, sign or install.
+
+- **Uses the camera's own event system**: The alert is a normal stateful Axis event. You can use it in any action rule, for example an overlay text, an I/O output or a notification.
+- **Only changes are sent**: The event only changes when the state changes. A conveyor that keeps running without codes does not flood the event system.
+- **Easy to tune**: The gap is set with the `NO_CODE_GAP_MS` variable, so you can change it without editing the configuration file.
+
 ## Table of Contents
 
 <!-- toc -->

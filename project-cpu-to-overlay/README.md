@@ -60,6 +60,20 @@ This project shows how to get a value from the device into the video itself. Tel
 
    ![Linegraph live view](.images/cpu-overlay-live-view.png)
 
+## Creating an Operator Account
+
+1. Go to the `System->Accounts` tab in the left-hand menu and click the `Add account` button.
+
+   ![Accounts tab](.images/system-accounts.png)
+
+2. Enter your account username and password, and make sure you select `Operator` from the `Privileges` drop-down menu.
+
+   ![Creating account](.images/add-account.png)
+
+3. Make sure that your new `Operator` account is now visible in the `Accounts` menu.
+
+   ![Account added](.images/account-added.png)
+
 ## Files
 
 - `config_agent.conf`: Sets the global Telegraf collection and flush intervals.

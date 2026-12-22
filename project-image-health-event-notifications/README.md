@@ -49,7 +49,7 @@ Turning that alarm off by hand is easy to forget to turn back on. The FixedIT Da
 
 This project implements two main features:
 
-### 1. Real-time notifications are sent when an image health event is detected.
+### 1. Real-time notifications are sent when an image health event is triggered.
 
 The project uses the [ntfy](https://ntfy.sh/) service to send real-time notifications to a phone or computer when the AXIS Image Health Analytics triggers an image health event.
 
@@ -57,13 +57,9 @@ If too many activations occur within a short period of time, one higher priority
 
 ### 2. A regular summary reports the number of alarms within a period of time.
 
-The notification is sent only when there has been at least one alarm during that period. This could for example be an hourly digest of how many alarms have occurred during the last hour. The reporting period is configurable
-
-### The configuration can be modified to disable or change either feature.
+The summary is sent only when there has been at least one alarm during that period. This could for example be an hourly digest of how many alarms have occurred during the last hour. The reporting period is configurable.
 
 If only one of these two features is needed, the configuration file can easily be modified to disable or change the behavior that does not fit the needs.
-
-### The ntfy service sends notifications without requiring registration or installation.
 
 The [ntfy](https://ntfy.sh/) service can easily be used without any registration or installation using their test server. For real deployments, a paid plan or the free self-hosted server are available. The project is fully open source.
 

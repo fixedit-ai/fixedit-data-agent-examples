@@ -23,4 +23,17 @@ TODO
 
 ## Configuration
 
-TODO
+The configuration is set with environment variables. Set them as Extra Telegraf variables in the FixedIT Data Agent.
+
+| Variable                 | Required | Default                                 | Description                                                               |
+| ------------------------ | -------- | --------------------------------------- | ------------------------------------------------------------------------- |
+| `ACS_SERVER_IP`          | Yes      |                                         | IP address or hostname of the AXIS Camera Station server                  |
+| `ACS_SOURCE`             | Yes      |                                         | Source identifier for the data in AXIS Camera Station                     |
+| `ACS_USERNAME`           | Yes      |                                         | Username for basic authentication to the AXIS Camera Station API          |
+| `ACS_PASSWORD`           | Yes      |                                         | Password for basic authentication to the AXIS Camera Station API          |
+| `ACS_PORT`               | No       | `55756`                                 | Port of the AXIS Camera Station API                                       |
+| `ACS_EXTERNAL_DATA_TYPE` | No       | `QRCodeDetection`                       | Type identifier for the external data                                     |
+| `CURL_INSECURE`          | No       | `false`                                 | Set to `true` to skip SSL certificate verification                        |
+| `READER_SOCKET_PATH`     | No       | `/dev/shm/fixedit.qr_code_decoder.sock` | Path of the Unix domain socket that the FixedIT QR Code Decoder writes to |
+
+`HELPER_FILES_DIR` and `TELEGRAF_DEBUG` are set automatically by the FixedIT Data Agent.

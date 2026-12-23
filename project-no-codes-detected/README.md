@@ -42,6 +42,7 @@ Color scheme:
   - [AXIS OS Compatibility](#axis-os-compatibility)
   - [FixedIT Data Agent Compatibility](#fixedit-data-agent-compatibility)
 - [Quick Setup](#quick-setup)
+- [Files](#files)
 
 <!-- tocstop -->
 
@@ -69,3 +70,7 @@ Then create an overlay to show the alert on the video stream:
 
 1. Go to the camera's System->Events tab and create a new rule with the "FixedIT No QR Code" event as a condition. Select the "Use overlay text while the rule is active" action. Set a text like "NO CODES DETECTED!".
 2. Go to the camera's Video->Overlays tab and add a new "Text" overlay widget, configure it to use `#D` as data source.
+
+## Files
+
+- `no_codes_detected.conf`: The complete Telegraf configuration. It contains the inputs, the counting logic and the outputs, and is the only file you need to upload to the FixedIT Data Agent.

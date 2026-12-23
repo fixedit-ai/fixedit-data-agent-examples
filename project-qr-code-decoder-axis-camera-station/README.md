@@ -11,7 +11,7 @@ TODO
 ### AXIS OS Compatibility
 
 - **Minimum AXIS OS version**: Any version of AXIS OS that supports the FixedIT QR Code Decoder ACAP application and the FixedIT Data Agent.
-- **Commands used**: TODO
+- **Commands used**: `curl` and `jq`, used by `post_to_acs.sh`.
 
 ### FixedIT Data Agent Compatibility
 

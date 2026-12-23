@@ -21,6 +21,11 @@ TODO
 
 TODO
 
+## Files
+
+- `qr-acs-bridge.conf` - The complete Telegraf pipeline. Creates a Unix domain socket that the FixedIT QR Code Decoder writes each detection to, calculates the position and size of the code in the image with Starlark, and runs `post_to_acs.sh` once for every detection.
+- `post_to_acs.sh` - Helper script that reads one detection as JSON from stdin, converts the frame timestamp to UTC and posts the detection to the AXIS Camera Station `ExternalDataFacade/AddExternalData` API with `curl`.
+
 ## Configuration
 
 TODO
